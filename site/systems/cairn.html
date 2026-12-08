@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cairn · Mercy Robert</title>
-  <meta name="description" content="Cairn: study streaks that only count once you've proved the work. Spring Boot, retrieval-augmented generation, AWS.">
+  <meta name="description" content="Cairn: study streaks that only count once you've proved the work. Spring Boot, retrieval-augmented generation with Claude, deployed on AWS.">
   <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,57 +34,57 @@
         <p class="hero-line">Study streaks that only count once you've proved the work.</p>
         <dl class="case-meta">
           <div><dt class="label">Role</dt><dd>Sole developer, final year project</dd></div>
-          <div><dt class="label">Stack</dt><dd>Java 21, Spring Boot, React</dd></div>
-          <div><dt class="label">Cloud</dt><dd>AWS</dd></div>
-          <div><dt class="label">Status</dt><dd>In progress, to Dec 2026</dd></div>
+          <div><dt class="label">Stack</dt><dd>Java 25, Spring Boot 4, React, PostgreSQL</dd></div>
+          <div><dt class="label">Cloud</dt><dd>AWS Elastic Beanstalk, RDS, S3</dd></div>
+          <div><dt class="label">Status</dt><dd>Deployed on AWS, user testing Dec 2026</dd></div>
         </dl>
       </header>
 
       <figure class="figure">
         <div class="figure-frame">
-          <svg class="dia draw" viewBox="0 0 760 428" role="img" aria-labelledby="cairn-fig-title">
-            <title id="cairn-fig-title">Cairn on AWS: the learner's browser loads the React client from CloudFront and calls a Spring Boot API. The API stores uploads in S3 and runs a RAG pipeline that reads chunks from RDS Postgres with pgvector and generates questions with a large language model.</title>
+          <svg class="dia draw" viewBox="0 0 760 352" role="img" aria-labelledby="cairn-fig-title">
+            <title id="cairn-fig-title">Cairn on AWS: the learner connects over HTTPS to an Elastic Beanstalk instance, where nginx passes requests to the Spring Boot app. The app serves the React site and the API, runs the embedding model, and runs a job every 15 minutes. It stores data in RDS PostgreSQL with pgvector and files in S3, and calls the Claude API outside AWS, where Opus writes questions and Sonnet checks them.</title>
             <defs><marker id="cairn-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="arrow-head" d="M0 0L10 5L0 10z"/></marker></defs>
-            <rect class="zone" x="160" y="56" width="592" height="356"/>
-            <text x="172" y="74" class="t-muted">AWS</text>
+            <rect class="zone" x="152" y="40" width="440" height="296"/>
+            <text x="164" y="58" class="t-muted">AWS · us-east-1</text>
+            <rect class="zone" x="176" y="76" width="220" height="240"/>
+            <text x="188" y="94" class="t-muted">ELASTIC BEANSTALK · EC2</text>
 
-            <path class="line" d="M128 196H152V112H174" marker-end="url(#cairn-arrow)"/>
-            <path class="line" d="M128 212H152V296H174" marker-end="url(#cairn-arrow)"/>
-            <path class="line" d="M336 296H382" marker-end="url(#cairn-arrow)"/>
-            <path class="line" d="M256 268V168H382" marker-end="url(#cairn-arrow)"/>
-            <path class="line" d="M554 286H572V224H590" marker-end="url(#cairn-arrow)"/>
-            <path class="line" d="M554 306H572V368H590" marker-end="url(#cairn-arrow)"/>
+            <path class="line" d="M128 204H160V132H190" marker-end="url(#cairn-arrow)"/>
+            <path class="line" d="M286 156V182" marker-end="url(#cairn-arrow)"/>
+            <path class="line" d="M380 204H402V148H422" marker-end="url(#cairn-arrow)"/>
+            <path class="line" d="M380 236H402V284H422" marker-end="url(#cairn-arrow)"/>
+            <path class="line" d="M380 220H614" marker-end="url(#cairn-arrow)"/>
 
             <rect class="box" x="16" y="176" width="112" height="56"/>
             <text x="72" y="200" text-anchor="middle">LEARNER</text>
             <text x="72" y="216" text-anchor="middle" class="t-muted">phone or laptop</text>
 
-            <rect class="box" x="176" y="84" width="160" height="56"/>
-            <text x="256" y="108" text-anchor="middle">CLOUDFRONT + S3</text>
-            <text x="256" y="124" text-anchor="middle" class="t-muted">React client</text>
+            <rect class="box" x="192" y="108" width="188" height="48"/>
+            <text x="286" y="128" text-anchor="middle">NGINX</text>
+            <text x="286" y="144" text-anchor="middle" class="t-muted">Let's Encrypt certificate</text>
 
-            <rect class="box" x="176" y="268" width="160" height="56"/>
-            <text x="256" y="292" text-anchor="middle">SPRING BOOT API</text>
-            <text x="256" y="308" text-anchor="middle" class="t-muted">Docker container</text>
+            <rect class="box-accent" x="192" y="184" width="188" height="112"/>
+            <text x="286" y="210" text-anchor="middle">SPRING BOOT APP</text>
+            <text x="286" y="230" text-anchor="middle" class="t-muted">React site + API</text>
+            <text x="286" y="248" text-anchor="middle" class="t-muted">MiniLM embeddings</text>
+            <text x="286" y="266" text-anchor="middle" class="t-muted">job every 15 minutes</text>
 
-            <rect class="box" x="384" y="140" width="170" height="56"/>
-            <text x="469" y="164" text-anchor="middle">S3</text>
-            <text x="469" y="180" text-anchor="middle" class="t-muted">study material</text>
+            <rect class="box" x="424" y="120" width="152" height="56"/>
+            <text x="500" y="144" text-anchor="middle">RDS POSTGRES</text>
+            <text x="500" y="160" text-anchor="middle" class="t-muted">pgvector, private</text>
 
-            <rect class="box-accent" x="384" y="268" width="170" height="56"/>
-            <text x="469" y="292" text-anchor="middle">RAG PIPELINE</text>
-            <text x="469" y="308" text-anchor="middle" class="t-muted">grounded questions</text>
+            <rect class="box" x="424" y="256" width="152" height="56"/>
+            <text x="500" y="280" text-anchor="middle">S3</text>
+            <text x="500" y="296" text-anchor="middle" class="t-muted">files, model, certs</text>
 
-            <rect class="box" x="592" y="196" width="152" height="56"/>
-            <text x="668" y="220" text-anchor="middle">LLM</text>
-            <text x="668" y="236" text-anchor="middle" class="t-muted">provider to be decided</text>
-
-            <rect class="box" x="592" y="340" width="152" height="56"/>
-            <text x="668" y="364" text-anchor="middle">RDS POSTGRES</text>
-            <text x="668" y="380" text-anchor="middle" class="t-muted">pgvector</text>
+            <rect class="box" x="616" y="184" width="128" height="72"/>
+            <text x="680" y="208" text-anchor="middle">CLAUDE API</text>
+            <text x="680" y="226" text-anchor="middle" class="t-muted">Opus writes</text>
+            <text x="680" y="242" text-anchor="middle" class="t-muted">Sonnet checks</text>
           </svg>
         </div>
-        <figcaption class="label">Fig. 1 · Planned architecture on AWS</figcaption>
+        <figcaption class="label">Fig. 1 · Cairn as deployed on AWS</figcaption>
       </figure>
     </div>
 
@@ -93,7 +93,7 @@
         <h2 id="c-problem" class="label section-label">A / Problem</h2>
         <div class="section-body">
           <p>I was studying for AWS Solutions Architect Associate on my own when a friend at college and I started quizzing each other. That short exchange showed me what I actually knew.</p>
-          <p>We looked for a tool to keep it going and couldn't find one. Accountability apps only record that you said you studied, and the days you didn't are the ones that matter.</p>
+          <p>We looked for a tool to keep it going and couldn't find one. Streak apps only know that you opened them. Before building, I surveyed 26 people studying for IT certifications, and 22 of them had kept a streak alive on a day they hadn't really studied.</p>
         </div>
       </div>
     </section>
@@ -105,7 +105,7 @@
           <ul class="list">
             <li>A check has to prove you studied your material, not that you can guess.</li>
             <li>It can't be a daily quiz, or nobody will use it.</li>
-            <li>It has to run on a student budget.</li>
+            <li>It has to run on a student budget, in an AWS Academy Learner Lab that has no Bedrock.</li>
           </ul>
         </div>
       </div>
@@ -115,9 +115,11 @@
       <div class="wrap grid">
         <h2 id="c-design" class="label section-label">C / Design</h2>
         <div class="section-body">
-          <p>Each study day you log starts as pending. On random days, Cairn gives you a short spot-check built from the material you attached to that milestone. Pass it and every pending day turns verified. Fail it and the streak freezes until you pass a retake. You never know which day will be checked.</p>
-          <p>The questions come from a retrieval-augmented generation pipeline. Study material is split into chunks, embedded and stored in PostgreSQL with pgvector. A large language model writes questions from the retrieved chunks only, and each question has to cite the chunk that answers it. A validation pass drops anything unsupported, ambiguous or duplicated.</p>
-          <p>On AWS, the React client is served from S3 and CloudFront, the Spring Boot API runs in Docker, the database is RDS for PostgreSQL, and uploads go to S3. Model credentials stay out of the code: an IAM role if it's Bedrock, Secrets Manager if it's a direct API.</p>
+          <p>Each study day you log starts as pending. About 3 in 10 logs trigger a spot-check, and one always comes after 5 pending days: 10 questions from the notes you attached, with 24 hours to answer. Pass 7 of 10 and every pending day turns verified. Fail, or run out of time, and the streak freezes until you pass a retake. You never know which day will be checked.</p>
+          <p>You can study in a small group. A group day only counts when every member has verified it, and members can send each other challenges or nudge anyone who hasn't logged that day.</p>
+          <p>The questions come from a retrieval-augmented generation pipeline. I split uploaded notes into 200-token chunks, embed them with all-MiniLM-L6-v2 inside the app, and store them in PostgreSQL with pgvector. Claude Opus writes questions from the retrieved chunks only. Claude Sonnet then answers each one from the same notes without seeing the key, and I throw out any question where it picks a different answer, finds two right answers or can't find the answer in the notes.</p>
+          <p>On AWS, one Elastic Beanstalk instance runs the Spring Boot app, which serves both the React site and the API. The database is RDS for PostgreSQL, with no public access. S3 holds the uploads, the embedding model and the TLS certificate, and the app reaches it through the instance's IAM role, so there are no AWS keys in the code. A deploy hook copies the model from S3 and checks its SHA-256 before the app starts, so a bad download stops the deploy instead of breaking the app.</p>
+          <p>Notes go to the model as escaped data, never as instructions, so a line hidden in someone's notes can't take over the prompt. Passwords must be at least 15 characters and not on a list of 10,898 common ones, and logins are rate-limited per account and per address.</p>
         </div>
       </div>
     </section>
@@ -127,8 +129,9 @@
         <h2 id="c-tradeoffs" class="label section-label">D / Trade-offs</h2>
         <div class="section-body">
           <p>A random check means some fake days slip through. The bet is that never knowing which day will be checked does more than a quiz every day would.</p>
-          <p>I haven't picked the model provider yet. Bedrock would keep everything inside AWS behind an IAM role, but my student AWS account doesn't include it. I'll decide when I start building.</p>
-          <p>Keeping vectors in Postgres instead of a separate vector store means one database to run and nothing to keep in sync.</p>
+          <p>I call Claude's API directly instead of going through Bedrock, because the Learner Lab doesn't include Bedrock. That leaves me with an API key to manage. It's an Elastic Beanstalk environment property for now, and moving it to Secrets Manager is next.</p>
+          <p>A free ACM certificate only attaches to services such as a load balancer or CloudFront, and a load balancer would cost more than the instance itself. So the instance gets its own certificate from Let's Encrypt and keeps a copy in S3 for the next instance to reuse.</p>
+          <p>Running the embedding model inside the app means no cost per call and one less service to deploy. Keeping vectors in Postgres instead of a separate vector store means one database to run and nothing to keep in sync.</p>
         </div>
       </div>
     </section>
@@ -138,7 +141,8 @@
         <h2 id="c-outcome" class="label section-label">E / Outcome</h2>
         <div class="section-body">
           <p>Before building, I ran a feasibility spike on 50 generated questions. Grounding the questions in source material raised the share that tested the actual material from about half to 90% or more.</p>
-          <p>The full build runs through December 2026.</p>
+          <p>On AWS, a 240-page PDF is ready for questions in 50 seconds, and 28 of 29 generated questions passed the checks. 338 automated tests run against a real PostgreSQL database with Testcontainers. Testing found one security bug: opening another learner's check returned a server error instead of a 404. No data was shown, and it's fixed.</p>
+          <p>The biggest limit is that if you already know a topic, you can pass without studying. I'm running user testing and a verifier study in December 2026.</p>
         </div>
       </div>
     </section>
